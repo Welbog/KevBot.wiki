@@ -24,9 +24,9 @@ The command `factoid` has two modes: with and without a prompt. Without a prompt
 ## Quirks
 
 `$me` and `$who` have specific meanings in factoids. Ordinarily, the word "me" is replaced with the user who sent the message - `$me` escapes this behaviour and will print as just "me". Some factoids want to call out the user who prompted it - `$who` is replaced with the user who prompted a message. Examples:
-* "I think is <say> I think that looks good to me." is stored in the database as "I think that looks good to Welbog."
-* "I think is <say> I think that looks good to $me." is stored in the database as "I think that looks good to me."
-* "I think is <say> I think that looks good to $who." is stored in the database as "I think that looks good to $who." and prints as "I think that looks good to [USER]", where [USER] is whoever said "I think".
+* `I think is <say> I think that looks good to me.` is stored in the database as "I think that looks good to Welbog."
+* `I think is <say> I think that looks good to $me.` is stored in the database as "I think that looks good to me."
+* `I think is <say> I think that looks good to $who.` is stored in the database as "I think that looks good to $who." and prints as "I think that looks good to [USER]", where [USER] is whoever said "I think".
 
 Some prompts are very common and get annoying, such as "this" and "that". Since forgetting a prompt lets it be redefined later, that isn't a good solution. Instead, use this handy ~~bug~~feature: `this is <say>`. This is a way to tell KevBot to hold onto the prompt "this", so it can't be redefined, but also not to reply to it.
 
