@@ -1,3 +1,7 @@
+# Factoids
+
+Definitely the most complex, inter-related feature this bot has to offer. 
+
 * [Basics](#basics)
 * [Quirks](#quirks)
 * [Recursion](#recursion)
@@ -6,11 +10,6 @@
   - [Hogwarts points (recursive factoids + persistent variables)](#hogwarts-points-recursive-factoids--persistent-variables)
   - [CFGs (Darmok)](#cfgs-darmok)
   - [Unexpected replies](#unexpected-replies)
-
-
-# Factoids
-
-Definitely the most complex, inter-related feature this bot has to offer. 
 
 ## Basics
 
