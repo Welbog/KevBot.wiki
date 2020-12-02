@@ -32,4 +32,100 @@ Some prompts are very common and get annoying, such as "this" and "that". Since 
 
 ## Advanced techniques
 
+### Recursion
+
+Factoids have the ability to invoke other commands, including factoids, at reply-time. Let's start with a simple example:
+
+```
+Welbog: Dogs are <say> Woof woof!
+KevBot: Okay.
+Welbog: Cats are <say> Cats hate it when dogs say `dogs`
+KevBot: Okay.
+Welbog: Dogs?
+KevBot: Woof woof!
+Welbog: Cats?
+KevBot: Cats hate it when dogs say Woof woof!
+```
+
+When KevBot prints the reply to "Cats", it encounters the recursive call to "Dogs" between the backticks and invokes it. Other kinds of commands work as well:
+
+```
+Welbog: quickdice is <say> `d20`
+KevBot: Okay.
+Welbog: quickdice
+KevBot: Welbog rolled 5 Total: 5
+Welbog: quickdice
+KevBot: Welbog rolled 4 Total: 4
+```
+
+Note the results are different in both invocations, because the recursive command is run each time it's prompted.
+
+This can get deep. This feature is a context-free grammar, and can therefore be used to, for example, return valid parentheses:
+
+```
+Welbog: parentheses is <say> ( `parentheses` ) `parentheses` | <say>
+KevBot: Okay.
+Welbog: parentheses
+KevBot: ( (  )  ) ( (  )  ) (  ) ( (  ) ( ( (  ) (  ) ( (  )  ) (  )  )  )  )
+```
+
+If you're a formal languages nerd like me (hint: http://welbog.ca/dfa/), you will like this a lot.
+
+### Parameterization
+
+Some factoids want to match a whole category of prompts, not just specific prompts. You can think of these as user-defined functions of factoids. Let's start with a simple example:
+
+```
+Welbog: triple $thing is <say> $thing $thing $thing.
+KevBot: Okay.
+Welbog: triple dog
+KevBot: dog dog dog.
+Welbog: triple cat
+KevBot: cat cat cat.
+Welbog: factoid triple bear
+KevBot: Factoid 1234567 (Created by Welbog): Triple $thing is <say> $thing $thing $thing.
+```
+
+Parameters are parsed up front, so can be passed into recursive calls like this:
+
+```
+Welbog: aliasdice $number is <say> `d$number`
+KevBot: Okay.
+Welbog: aliasdice 4
+KevBot: Welbog rolled 3 Total: 3
+Welbog: aliasdice 20
+KevBot: Welbog rolled 11 Total: 11
+```
+
+With recursion and parameterized factoids, we can get weird.
+
+### Examples
+
+#### Hogwarts points (recursive factoids + persistent variables)
+
+```
+points is <say> `increment_Slytherin` | is <say> `decrement_Slytherin` | is <say> `increment_Hufflepuff` | is <say> `decrement_Hufflepuff` | is <say> `increment_Ravenclaw` | is <say> `decrement_Ravenclaw` |
+is <say> `increment_Gryffindor` | is <say> `decrement_Gryffindor`
+decrement_Slytherin is <say> `$Slytherin-=d20` `$lastSlytherin-$Slytherin` points from Slytherin! Slytherin has `$Slytherin+0` points. `$lastSlytherin=$Slytherin`
+(etc for the other definitions)
+house points is <say> Gryffindor: `$gryffindor`, Ravenclaw: `$ravenclaw`, Hufflepuff: `$hufflepuff`, Slytherin: `$slytherin`
+```
+
+This uses multiple calls to the math system to store, retrieve and update persistent variables, which are then updated randomly whenever someone says "points":
+
+```
+Welbog: points
+KevBot: 2.0 points from Slytherin! Slytherin has 51.0 points.
+Welbog: house points
+KevBot: Gryffindor: 138.0, Ravenclaw: 77.0, Hufflepuff: 163.0, Slytherin: 51.0
+Welbog: points
+KevBot: 48.0 points to Slytherin! Slytherin has 99.0 points.
+Welbog: house points
+KevBot: Gryffindor: 138.0, Ravenclaw: 77.0, Hufflepuff: 163.0, Slytherin: 99.0
+```
+
+Ravenclaw FTW, BTW.
+
+TODO: CFGs, hogwarts points, nick-replies
+
 TODO: recursion, parameterization, mixing math into factoids, mixing markov into factoids
