@@ -3,8 +3,8 @@
 * [Recursion](#recursion)
 * [Parameterization](#parameterization)
 * [Examples](#examples)
-  - [Hogwarts points (recursive factoids + persistent variables)](#hogwarts-points--recursive-factoids---persistent-variables-)
-  - [CFGs (Darmok)](#cfgs--darmok-)
+  - [Hogwarts points (recursive factoids + persistent variables)](#hogwarts-points-recursive-factoids--persistent-variables)
+  - [CFGs (Darmok)](#cfgs-darmok)
   - [Unexpected replies](#unexpected-replies)
 
 
