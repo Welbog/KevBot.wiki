@@ -1,12 +1,11 @@
 * [Basics](#basics)
 * [Quirks](#quirks)
-* [Advanced techniques](#advanced-techniques)
-  + [Recursion](#recursion)
-  + [Parameterization](#parameterization)
-  + [Examples](#examples)
-    - [Hogwarts points (recursive factoids + persistent variables)](#hogwarts-points--recursive-factoids---persistent-variables-)
-    - [CFGs (Darmok)](#cfgs--darmok-)
-    - [Unexpected replies](#unexpected-replies)
+* [Recursion](#recursion)
+* [Parameterization](#parameterization)
+* [Examples](#examples)
+  - [Hogwarts points (recursive factoids + persistent variables)](#hogwarts-points--recursive-factoids---persistent-variables-)
+  - [CFGs (Darmok)](#cfgs--darmok-)
+  - [Unexpected replies](#unexpected-replies)
 
 
 # Factoids
@@ -41,11 +40,9 @@ The command `factoid` has two modes: with and without a prompt. Without a prompt
 
 Some prompts are very common and get annoying, such as "this" and "that". Since forgetting a prompt lets it be redefined later, that isn't a good solution. Instead, use this handy ~~bug~~feature: `this is <say>`. This is a way to tell KevBot to hold onto the prompt "this", so it can't be redefined, but also not to reply to it.
 
-## Advanced techniques
+## Recursion
 
-### Recursion
-
-Factoids have the ability to invoke other commands, including factoids, at reply-time. Let's start with a simple example:
+Recursion is and advanced technique. Factoids have the ability to invoke other commands, including factoids, at reply-time. Let's start with a simple example:
 
 ```
 Welbog: Dogs are <say> Woof woof!
@@ -82,7 +79,7 @@ KevBot: ( (  )  ) ( (  )  ) (  ) ( (  ) ( ( (  ) (  ) ( (  )  ) (  )  )  )  )
 
 If you're a formal languages nerd like me (hint: http://welbog.ca/dfa/), you will like this a lot.
 
-### Parameterization
+## Parameterization
 
 Some factoids want to match a whole category of prompts, not just specific prompts. You can think of these as user-defined functions of factoids. Let's start with a simple example:
 
@@ -112,9 +109,9 @@ If a specific factoid exists and matches the prompt, that factoid will be chosen
 
 With recursion and parameterized factoids, we can get weird.
 
-### Examples
+## Examples
 
-#### Hogwarts points (recursive factoids + persistent variables)
+### Hogwarts points (recursive factoids + persistent variables)
 
 ```
 points is <say> `increment_Slytherin` | is <say> `decrement_Slytherin` | is <say> `increment_Hufflepuff` | is <say> `decrement_Hufflepuff` | is <say> `increment_Ravenclaw` | is <say> `decrement_Ravenclaw` |
@@ -139,7 +136,7 @@ KevBot: Gryffindor: 138.0, Ravenclaw: 77.0, Hufflepuff: 163.0, Slytherin: 99.0
 
 Ravenclaw FTW, BTW.
 
-#### CFGs (Darmok)
+### CFGs (Darmok)
 
 KevBot can have deep hierarchies of recursive replies meant to interact with each other. A pop-culture hip cool example:
 
@@ -162,7 +159,7 @@ Welbog: darmok
 KevBot: Jilad their arms wide
 ```
 
-#### Unexpected replies
+### Unexpected replies
 
 Using parameterized common phrases, such as "I think" or "I like", and the quirk of `is <say>`, you can make KevBot reply only occasionally to some prompts.
 
