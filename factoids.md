@@ -1,13 +1,12 @@
-- [Factoids](#factoids)
-  * [Basics](#basics)
-  * [Quirks](#quirks)
-  * [Advanced techniques](#advanced-techniques)
-    + [Recursion](#recursion)
-    + [Parameterization](#parameterization)
-    + [Examples](#examples)
-      - [Hogwarts points (recursive factoids + persistent variables)](#hogwarts-points--recursive-factoids---persistent-variables-)
-      - [CFGs (Darmok)](#cfgs--darmok-)
-      - [Unexpected replies](#unexpected-replies)
+* [Basics](#basics)
+* [Quirks](#quirks)
+* [Advanced techniques](#advanced-techniques)
+  + [Recursion](#recursion)
+  + [Parameterization](#parameterization)
+  + [Examples](#examples)
+    - [Hogwarts points (recursive factoids + persistent variables)](#hogwarts-points--recursive-factoids---persistent-variables-)
+    - [CFGs (Darmok)](#cfgs--darmok-)
+    - [Unexpected replies](#unexpected-replies)
 
 
 # Factoids
