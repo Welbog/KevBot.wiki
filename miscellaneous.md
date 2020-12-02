@@ -1,3 +1,5 @@
+# Miscellaneous features
+
 KevBot has a bunch of little things that it can do:
 
 * **help** - When asked in a private message, gives a list of commands, which are admin-only, and allows you to ask for more details on those commands with the syntax `help [COMMAND]`.
