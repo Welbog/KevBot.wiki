@@ -42,4 +42,4 @@ Inline math:
 
 * `An otherwise normal sentence [2+5] with some inline math [2d6].` prints `7.0, 5.0`. This allows users to invoke arithmetic when having other thoughts.
 
-Math can be used within recursive factoids, to allow persistent numbers. See [[factoid]] for examples.
+Math can be used within recursive factoids, to allow persistent numbers. See [[factoids]] for examples.
