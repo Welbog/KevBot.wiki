@@ -97,6 +97,8 @@ Welbog: aliasdice 20
 KevBot: Welbog rolled 11 Total: 11
 ```
 
+If a specific factoid exists and matches the prompt, that factoid will be chosen over any parameterized factoid. If multiple parameterized factoids match, one will be chosen arbitrarily.
+
 With recursion and parameterized factoids, we can get weird.
 
 ### Examples
@@ -126,6 +128,36 @@ KevBot: Gryffindor: 138.0, Ravenclaw: 77.0, Hufflepuff: 163.0, Slytherin: 99.0
 
 Ravenclaw FTW, BTW.
 
-TODO: CFGs, hogwarts points, nick-replies
+#### CFGs (Darmok)
 
-TODO: recursion, parameterization, mixing math into factoids, mixing markov into factoids
+KevBot can have deep hierarchies of recursive replies meant to interact with each other. A pop-culture hip cool example:
+
+```
+darmok is <say> `darmok_np_plural` `darmok_follow_plural` | is <say> `darmok_np_plural` `darmok_follow_plural` | is <say> `darmok_np_plural` `darmok_follow_plural` | is <say> `darmok_np_singular` `darmok_follow_singular` |
+is <say> `darmok_np_singular` `darmok_follow_singular` | is <say> `darmok_np_singular` `darmok_follow_singular`
+darmok_np_plural is <say> `darmok_singular_noun` and `darmok_singular_noun` | is <say> `darmok_plural_noun`
+darmok_singular_noun is <say> Darmok | is <say> Jilad | is <say> Shaka | is <say> `darmok_location`
+etc
+```
+
+Which creates sentences like
+
+```
+Welbog: darmok
+KevBot: Shaka and the ocean at the river Temarc
+Welbog: darmok
+KevBot: Darmok and Jilad with fists open on Tanagra
+Welbog: darmok
+KevBot: Jilad their arms wide
+```
+
+#### Unexpected replies
+
+Using parameterized common phrases, such as "I think" or "I like", and the quirk of `is <say>`, you can make KevBot reply only occasionally to some prompts.
+
+```
+Welbog: I like $a is <say> | is <say> | is <say> | is <say> You like $a? Well, Welbog likes $a `seedlessmarkov2by Welbog I like $a`
+KevBot: Okay.
+Welbog: I like this
+KevBot: You like this? Well, Welbog likes this plan. You forgot your passcode.
+```
