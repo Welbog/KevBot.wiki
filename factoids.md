@@ -1,3 +1,15 @@
+- [Factoids](#factoids)
+  * [Basics](#basics)
+  * [Quirks](#quirks)
+  * [Advanced techniques](#advanced-techniques)
+    + [Recursion](#recursion)
+    + [Parameterization](#parameterization)
+    + [Examples](#examples)
+      - [Hogwarts points (recursive factoids + persistent variables)](#hogwarts-points--recursive-factoids---persistent-variables-)
+      - [CFGs (Darmok)](#cfgs--darmok-)
+      - [Unexpected replies](#unexpected-replies)
+
+
 # Factoids
 
 Definitely the most complex, inter-related feature this bot has to offer. 
@@ -161,3 +173,6 @@ KevBot: Okay.
 Welbog: I like this
 KevBot: You like this? Well, Welbog likes this plan. You forgot your passcode.
 ```
+
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
