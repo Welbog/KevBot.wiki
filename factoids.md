@@ -78,6 +78,30 @@ KevBot: ( (  )  ) ( (  )  ) (  ) ( (  ) ( ( (  ) (  ) ( (  )  ) (  )  )  )  )
 
 If you're a formal languages nerd like me (hint: http://welbog.ca/dfa/), you will like this a lot.
 
+## Recursion post-processing flags
+
+Recursive expressions can include an optional set of flags, telling KevBot to do post-processing of the result. The syntax is 
+
+```
+`SUBEXPRESSION_(flags)_`
+```
+
+The supported flags are:
+
+* u, l, f - uppercase, lowercase, first capital letter
+* p - remove end punctuation
+* s - remove spaces
+
+A real example of this is called `blabrecs`. The MarkovByUser database contains a user called "englishwords", which is every word in the English language, one letter at a time, separated by spaces. When you call `m2by englishwords` it returns strings like `e x A M P l e .`
+
+We define factoid blabrecs:
+
+```
+blabrecs is <say> `m2by englishwords_(lfsp)_`
+```
+
+This tell KevBot to force the string to lowercase, capitalize the first letter, remove the spaces and end punctuation. The result converts `e x A M P l e .` to `Example`.
+
 ## Parameterization
 
 Some factoids want to match a whole category of prompts, not just specific prompts. You can think of these as user-defined functions of factoids. Let's start with a simple example:
