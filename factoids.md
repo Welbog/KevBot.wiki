@@ -5,6 +5,7 @@ Definitely the most complex, inter-related feature this bot has to offer.
 * [Basics](#basics)
 * [Quirks](#quirks)
 * [Recursion](#recursion)
+* [Recursion post-processing flags](#recursion-post-processing-flags)
 * [Parameterization](#parameterization)
 * [Examples](#examples)
   - [Hogwarts points (recursive factoids + persistent variables)](#hogwarts-points-recursive-factoids--persistent-variables)
